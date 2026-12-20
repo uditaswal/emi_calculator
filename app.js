@@ -200,9 +200,11 @@ function renderFunding(r, months) {
   $('gapPct').textContent = gap > 0 ? 'Remaining ' + share(gap) : gap < 0 ? 'Excess ' + share(-gap) : '';
 
   const source = byEmi ? `${money(financed)} that ${money(state.emi)}/month repays in ${duration(months)}` : `${money(state.loan)} loan`;
-  $('gap').className = 'gap' + (gap > 0 ? ' short' : gap < 0 ? ' over' : '');
-  $('gapLabel').textContent = gap > 0 ? 'Remaining to arrange' : gap < 0 ? 'Excess over the price' : '✓ Fully funded';
-  $('gapAmount').textContent = gap === 0 ? money(price) : money(Math.abs(gap));
+  // Shown only for a mismatch.
+  $('gap').hidden = gap === 0;
+  $('gap').className = 'gap ' + (gap > 0 ? 'short' : 'over');
+  $('gapLabel').textContent = gap > 0 ? 'Remaining to arrange' : 'Excess over the price';
+  $('gapAmount').textContent = money(Math.abs(gap));
   $('gapDetail').textContent = `${money(state.down)} down payment + ${source} = ${money(funded)}, against a price of ${money(price)}.`;
 
   const fixes = [];
@@ -558,7 +560,7 @@ function applyTheme(theme) {
 
 let storedTheme = null;
 try { storedTheme = localStorage.getItem(THEME_KEY); } catch (error) { /* Storage blocked. */ }
-applyTheme(storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+applyTheme(storedTheme === 'dark' ? 'dark' : 'light');
 
 $('themeToggle').addEventListener('click', () => {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';

@@ -14,7 +14,7 @@ A lightweight, mobile-friendly EMI calculator for exploring loan payments, repay
 - Type a purchase price to see how much is still to be arranged, or in excess, after the down payment and loan (in EMI mode, after what the EMI can repay in the target tenure).
 - Subtract rent or other income that offsets the EMI to get your net monthly payment.
 - Check the net monthly payment as a share of take-home income.
-- Light and dark themes. Your last inputs are remembered in the browser.
+- Light theme by default, with an optional black and grey dark theme. Your last inputs are remembered in the browser.
 - Start from example presets for a Thar, Baleno and common loan amounts.
 - Add, edit and delete personal presets. They are saved in the current browser.
 - Export personal presets as JSON and import them on another device. Importing merges presets by name.
